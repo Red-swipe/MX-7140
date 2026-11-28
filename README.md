@@ -18,25 +18,22 @@ Academies subscribe on a per-campus, monthly basis. Licensing is managed by **Ce
 1. **Preserve calculator identity** — The MX-714 must look, feel, and behave exactly like the Casio fx-991EX on a Windows desktop. No visual redesign.
 2. **Add subscription licensing** — Cerberus licensing: device-bound, Ed25519-signed licences, offline verifiable, with grace period enforcement.
 3. **Clean Windows packaging** — Distribute as a professional installer; no source code exposed.
-4. **Academy-scale reliability** — Mathematically correct, regression-tested, stable for exam use.
+4. **Academy-scale reliability** — Mathematically correct, regression-tested, suitable for classroom teaching and projector demonstrations.
 
 ---
 
 ## Current Status
 
-**Phase 1 — Engineering Foundation** (in progress)
+**Pre-implementation planning — existing MVP productisation.** The working calculator already exists in [Red-swipe/mvp](https://github.com/Red-swipe/mvp): a shared Python engine with 12 modes, an HTML/CSS/JavaScript frontend using KaTeX and Casio-style fonts, `mvp_server.py`, hundreds of tests (historical baseline: 643 passing), and classroom-used v0.12.
 
-No application source code has been written yet. The current work establishes the documentation foundation, agent tooling, and planning structure that all subsequent development phases depend on.
+The gap is desktop delivery. The first milestone is a standalone `MX-714.exe` with its own window and installer, hosting the existing frontend in a WebView2 shell. The licence-ID step is initially a non-enforcing placeholder. Engine regression hardening and a Jules algorithm audit follow; real Cerberus is deferred.
 
 | Phase | Name | Status |
-|-------|------|--------|
-| 1 | Repository Foundation | 🔄 In Progress |
-| 2 | Forensic Codebase Audits | ⏳ Not Started |
-| 3 | Architecture Design | ⏳ Not Started |
-| 4 | Core Calculator Development | ⏳ Not Started |
-| 5 | Desktop Application | ⏳ Not Started |
-| 6 | Cerberus and Subscriptions | ⏳ Not Started |
-| 7 | Packaging and Release | ⏳ Not Started |
+|---|---|---|
+| 0 | Short review of existing MVP | Pending |
+| 1 | Windows desktop shell and installer | Pending |
+| 2 | Engine regression and algorithm audit | Pending |
+| 3 | Cerberus licensing | Deferred |
 
 ---
 
@@ -65,7 +62,7 @@ No application source code has been written yet. The current work establishes th
 | File | Purpose |
 |------|---------|
 | [`.planning/PROJECT.md`](.planning/PROJECT.md) | Product context, goals, key decisions |
-| [`.planning/ROADMAP.md`](.planning/ROADMAP.md) | All 7 phases with success criteria |
+| [`.planning/ROADMAP.md`](.planning/ROADMAP.md) | Desktop-first roadmap and day-by-day sprint |
 | [`.planning/REQUIREMENTS.md`](.planning/REQUIREMENTS.md) | All v1 requirements with IDs |
 | [`.planning/STATE.md`](.planning/STATE.md) | Current position in roadmap |
 | [`.planning/MILESTONES.md`](.planning/MILESTONES.md) | Milestone log |
@@ -91,7 +88,7 @@ MX-714/
 │   ├── CERBERUS-RECOVERY.md    # Cerberus recovery template
 │   └── CHANGELOG.md            # Changelog
 │
-├── .planning/                  # GSD planning structure
+├── .planning/                  # Productisation planning
 │   ├── PROJECT.md              # Product context
 │   ├── ROADMAP.md              # Phase roadmap
 │   ├── REQUIREMENTS.md         # Requirements registry
@@ -117,7 +114,7 @@ MX-714/
 └── .github/                    # GitHub configuration
 ```
 
-> **Application source code** (`src/`, `casio_mvp/`, etc.) will appear in Phases 3–7 after forensic audits and architecture decisions are complete.
+> **The working application source is maintained separately in [Red-swipe/mvp](https://github.com/Red-swipe/mvp). This repository is the planning companion.
 
 ---
 
@@ -134,21 +131,16 @@ MX-714/
 
 ## Planned Development Process
 
-| Phase | Goal |
-|-------|------|
-| **1 — Repository Foundation** | Engineering documentation, agent tooling, planning structure |
-| **2 — Forensic Audits** | Audit `casio_mvp`, reference emulator, recover Cerberus, review assets and licences |
-| **3 — Architecture Design** | Select framework, design engine and rendering, plan Cerberus integration |
-| **4 — Core Calculator** | Implement calculation engine, expression parser, functions, modes, regression tests |
-| **5 — Desktop Application** | Desktop UI, keypad interactions, LCD rendering, application lifecycle |
-| **6 — Cerberus and Subscriptions** | Academy management, licensing, activation, signatures, grace period |
-| **7 — Packaging and Release** | Windows installer, distribution, security verification |
+1. **Short MVP review:** pin the existing source commit, inspect server/frontend/dependencies and run the current tests.
+2. **Desktop application:** prove a WebView2 shell around the unchanged frontend; hide and manage the local Python server; ship `MX-714.exe` and a proper installer. Add a licence-ID placeholder that accepts anything.
+3. **Engine hardening:** build approximately 10,000 meaningful regression cases across all 12 modes, reproduce and fix known calculus defects, then have Jules audit the algorithms.
+4. **Cerberus:** implement real licensing only after desktop delivery and engine hardening.
 
 ---
 
 ## Technology Stack
 
-> **Undecided.** The desktop framework and application architecture will be selected in Phase 3, after forensic audits in Phase 2 determine what is recoverable from `casio_mvp` and the reference emulator.
+> **Desktop shell evaluation pending.** The existing HTML/CSS/JavaScript frontend is the UI baseline. Evaluate a native Windows WebView2 shell first; do not rebuild the LCD or engine.
 
 **What is decided:**
 - Platform: Windows desktop only
