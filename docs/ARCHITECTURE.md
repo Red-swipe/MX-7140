@@ -1,105 +1,60 @@
-# docs/ARCHITECTURE.md — MX-714 Architecture
+# MX-7140 Architecture
 
-> **Status: UNDECIDED — pending Phase 2 forensic audits**
->
-> Do not make framework or structural architecture decisions until Phase 2 audits are complete and Claude has reviewed findings.
+> Status: Existing MVP architecture is known at a high level. Desktop host selection is pending a short proof of concept.
 
----
+## Existing system (do not rebuild)
 
-## Current Status
+Source of truth: https://github.com/Red-swipe/mvp
 
-The MX-714 application architecture is **not yet determined**. No framework has been selected. No structural decisions have been made. This is intentional — architecture choices depend on what is recoverable from the existing `casio_mvp` codebase and reference emulator, which are under forensic audit in Phase 2.
+- Python calculation engine with 12 modes.
+- HTML/CSS/JavaScript frontend.
+- KaTeX and existing Casio-style fonts/LCD rendering.
+- `mvp_server.py` serves the frontend.
+- Existing tests and classroom-used v0.12 baseline.
 
-**Decision target:** Phase 3 — Architecture Design
+The current limitation is browser-based launch, not absence of an engine or UI.
 
----
+## Target desktop architecture
 
-## Known Constraints
+```
+MX-714.exe
+  └── Windows desktop host (evaluate WebView2 first)
+        ├── Own application window
+        ├── Embedded existing HTML/CSS/JS frontend
+        └── Hidden local Python server process
+              └── Existing shared Python engine (12 modes)
+```
 
-These constraints are fixed regardless of which framework is selected:
+The desktop host must not open Chrome or show a console window. The server must bind to localhost only, expose a readiness signal, handle startup errors, and terminate cleanly with the host. Static assets must resolve reliably from the installed application directory.
 
-| Constraint | Source | Detail |
-|-----------|--------|--------|
-| Windows only | Product requirement | Desktop application; no cross-platform requirement |
-| Preserve calculator interface | DEC-007 | Keypad layout, LCD appearance, button behaviour must not change |
-| Cerberus integration | DEC-005 | Licensing layer must integrate without altering calculator behaviour |
-| Offline operation | Commercial requirement | Licence verification must work without network access |
-| Device-bound activation | DEC-004 | Fingerprinting via Windows Registry `MachineGuid` |
-| Private key not distributed | DEC-006 | Public key embedded in app; private key never shipped |
-| No source code exposure | Packaging requirement | Compiled distribution only |
+## Shell evaluation
 
----
+Prototype a small WebView2 host around the unchanged frontend. Candidate implementations may include a Python host such as pywebview or a thin native WebView2 host. Select based on a working comparison of:
 
-## Open Architecture Questions
+- LCD/font/KaTeX visual fidelity.
+- Keyboard mapping, focus, key repeat and clipboard behaviour.
+- DPI scaling, window sizing and display behaviour.
+- Server startup/readiness/shutdown reliability.
+- Offline operation and clean-machine installation.
+- Installer size, runtime dependencies and maintainability.
 
-These questions **must not** be answered until Phase 2 is complete:
+Do not recreate the LCD/keypad in PySide, Tkinter or another widget toolkit. A prior Python UI replica failed to match the LCD. Do not rewrite the frontend unless a measured blocker proves the WebView route cannot work.
 
-### 1. Desktop Framework
-Which framework will be used to build the desktop application?
+## Licence placeholder
 
-- **Options under consideration:** None selected yet. Framework candidates will emerge from Phase 2 audit of `casio_mvp` and the reference emulator.
-- **Decision owner:** Claude (requires forensic findings + explicit approval)
-- **Target:** Phase 3
+The first desktop build contains a licence-ID step only. It accepts arbitrary input and does not validate, contact a server, bind a device, enforce expiry or block the calculator. Keep this stub isolated behind a small interface so real Cerberus can replace it later.
 
-### 2. Rendering Approach
-How will the calculator's LCD display and keypad be rendered?
+## Engine quality
 
-- **Depends on:** Framework selection; audit of existing rendering in `casio_mvp`
-- **Constraint:** Must preserve existing visual appearance exactly
-- **Target:** Phase 3
+The existing Python engine remains the calculation layer. Build a separate, traceable regression suite targeting approximately 10,000 meaningful cases. Use exact results and high-precision references where appropriate, and compare representative calculator-specific behaviour against a real fx-991EX. Jules audits algorithms after the test harness and initial category suites exist.
 
-### 3. Calculator Engine Integration
-How will the mathematical calculation engine be structured and integrated?
+## Deferred
 
-- **Depends on:** `casio_mvp` audit findings — what is reusable vs. must be rewritten
-- **Constraint:** Must pass regression tests against Casio fx-991EX behaviour
-- **Target:** Phase 3–4
+Real Cerberus signing, activation, device binding, expiry, grace-period and anti-tamper work is deferred until the desktop app works and engine hardening is complete.
 
-### 4. Cerberus Integration Pattern
-How will Cerberus licensing integrate with the application lifecycle?
+## Related documents
 
-- **Depends on:** Cerberus recovery audit (Phase 2); architecture selection (Phase 3)
-- **Constraint:** Must not interfere with calculator behaviour; offline verifiable
-- **Target:** Phase 3–6
-
-### 5. Build and Packaging Approach
-How will the application be compiled and packaged for distribution?
-
-- **Depends on:** Framework selection
-- **Constraint:** No source code exposure; clean Windows installer
-- **Target:** Phase 7
-
----
-
-## What Must NOT Be Decided Yet
-
-The following decisions are explicitly deferred until Phase 3:
-
-- Desktop GUI framework (do not select PyQt, Tkinter, Electron, WPF, or any other)
-- Application directory/module structure
-- Calculator engine reuse vs. rewrite decision
-- Database or state storage approach (if any)
-- Build toolchain and compilation strategy
-
-**Rationale:** `casio_mvp` contains an existing implementation. Its architecture, dependencies, and quality must be understood before any decisions are made. Choosing a framework before auditing the existing code risks throwing away viable, proven work.
-
----
-
-## Decision Log
-
-> Empty — awaiting Phase 3 architecture decisions.
-
-Architecture decisions will be recorded here (and cross-referenced in `docs/DECISIONS.md`) once Phase 2 audit findings are available and Claude has reviewed them.
-
-| ID | Date | Decision | Status |
-|----|------|---------|--------|
-| — | — | — | Pending Phase 3 |
-
----
-
-## Related Documents
-
-- `docs/DECISIONS.md` — All project decisions (architecture and commercial)
-- `docs/AUDIT.md` — Forensic audit register (Phase 2)
-- `.planning/ROADMAP.md` — Phase 3 success criteria for architecture
-- `.planning/phases/03-architecture/README.md` — Phase 3 scope
+- `MEMORY.md`: current product facts.
+- `.planning/ROADMAP.md`: three-phase plan and dated first sprint.
+- `.planning/STATE.md`: current project position.
+- `.planning/REQUIREMENTS.md`: acceptance requirements.
