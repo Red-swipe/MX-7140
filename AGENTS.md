@@ -22,12 +22,7 @@ This is not a new calculator design. MX-714 is the existing calculator identity,
 
 ## Current Project Phase
 
-**Phase 1 — Repository Foundation** (in progress)
-
-No application source code has been written yet. The current work is documentation, planning structure, and agent tooling setup.
-
-See `.planning/STATE.md` for the precise current position within Phase 1.
-See `.planning/ROADMAP.md` for all 7 phases and their success criteria.
+**Pre-implementation planning — existing MVP productisation.** The working calculator is in `https://github.com/Red-swipe/mvp`; this repository contains planning and documentation. See `.planning/STATE.md` and `.planning/ROADMAP.md` for the desktop-first plan.
 
 ---
 
@@ -60,24 +55,24 @@ See `.planning/ROADMAP.md` for all 7 phases and their success criteria.
 **Never touch these paths under any circumstances:**
 - `.agents/skills/` — installed skill files, do not modify or delete
 - `.opencode/` — GSD framework installation, do not modify or delete
-- `casio_mvp/` — reference implementation, read-only until Phase 2 audit clears it
-- Any reference emulator directory — read-only until Phase 2 audit clears it
+- Do not assume the calculator source is inside this planning repository. The working source of truth is the external `Red-swipe/mvp` repository.
+- Preserve the existing MVP; do not rewrite its engine or frontend.
 
 ---
 
 ## Architecture — Follow Approved Decisions Only
 
-The desktop framework and application architecture are **not yet decided**. They depend on forensic audit findings from Phase 2.
+The desktop shell is not yet implemented. Evaluate a native Windows WebView2 host around the existing HTML/CSS/JavaScript frontend first. A Python UI replica previously failed to match the LCD.
 
 **Do not:**
-- Select or propose a desktop GUI framework (PyQt, Tkinter, Electron, etc.)
-- Write application source code or scaffolding
-- Make architecture decisions that belong to Phase 3
+- Rebuild the calculator engine or recreate the frontend in a widget toolkit.
+- Start with a broad framework comparison or another greenfield architecture phase.
+- Implement real Cerberus before the desktop application and engine-hardening work are complete.
 
 **Do:**
-- Document questions and constraints in `docs/ARCHITECTURE.md`
-- Record proposals in `docs/DECISIONS.md` with status `Proposed`
-- Wait for Claude's approval before any architecture decision is finalized
+- Prototype a WebView2 shell and compare actual fidelity, keyboard/focus, DPI, lifecycle and installer behaviour.
+- Keep the server local-only, hidden, and shut it down cleanly.
+- Keep the licence-ID step as a non-enforcing placeholder initially.
 
 ---
 
@@ -123,7 +118,7 @@ Do not write tests for undecided architecture. When tests are appropriate:
 | Calculator engine | Mathematical regression tests against known results; must match Casio fx-991EX behaviour |
 | UI changes | Must preserve all existing interactions — no regressions |
 | Cerberus / licensing | Activation, expiry, grace, tamper detection tests required before any merge |
-| Architecture-dependent | Do not write until architecture is decided in Phase 3 |
+| Architecture-dependent | Prototype the WebView2 desktop shell first; preserve the existing frontend and engine |
 
 Mathematical correctness is **non-negotiable**. Any change to calculation logic requires regression test coverage.
 
@@ -168,6 +163,6 @@ Key files:
   docs/SECURITY.md             ← security requirements
   docs/WORKFLOW.md             ← task assignment and handoffs
   .planning/STATE.md           ← current position in roadmap
-  .planning/ROADMAP.md         ← all 7 phases
+  .planning/ROADMAP.md         ← the current roadmap phases
   .agents/SKILLS-MANIFEST.md   ← installed skills inventory
 ```
