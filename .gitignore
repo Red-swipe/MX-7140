@@ -1,0 +1,8 @@
+# Local agent tooling (reproducible from .agents/SKILLS-MANIFEST.md)
+.agents/skills/
+.opencode/
+
+# OS / temporary files
+Thumbs.db
+.DS_Store
+*.tmp
