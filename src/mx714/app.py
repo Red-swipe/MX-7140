@@ -4,11 +4,14 @@ Only the calculator body is rendered. The LCD is blank and the keypad
 just reports presses to Python (see :class:`mx714.api.Api`).
 """
 
+import sys
 from pathlib import Path
+from typing import NoReturn
 
 import webview
 
 from .api import Api
+from .runtime_check import is_webview2_installed, show_webview2_required
 
 UI_INDEX = Path(__file__).parent / "ui" / "index.html"
 
@@ -19,7 +22,17 @@ WIN_WIDTH = 388
 WIN_HEIGHT = 784
 
 
+def _abort_missing_runtime() -> NoReturn:
+    """Tell the user the WebView2 runtime is required, then exit non-zero."""
+    show_webview2_required()
+    raise SystemExit(1)
+
+
 def main():
+    # Windows-only: the app is rendered by the Edge WebView2 engine.
+    if sys.platform == "win32" and not is_webview2_installed():
+        _abort_missing_runtime()
+
     webview.create_window(
         title="Mentis MX-714",
         url=str(UI_INDEX),
@@ -29,7 +42,12 @@ def main():
         resizable=False,
         background_color="#a7a7a7",
     )
-    webview.start()
+
+    try:
+        webview.start(gui="edgechromium")
+    except webview.WebViewException:
+        # Never surface a raw traceback for a failed engine start.
+        _abort_missing_runtime()
 
 
 if __name__ == "__main__":
