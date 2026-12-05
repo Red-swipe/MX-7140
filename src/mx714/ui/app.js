@@ -1,4 +1,4 @@
-// Mentis MX-911 | frontend shell only.
+// Mentis MX-714 | frontend shell only.
 // The LCD is intentionally blank. Every keypress is forwarded to Python
 // (pywebview js_api) so the engine can be wired in later without touching the UI.
 
