@@ -1,13 +1,13 @@
 # MX-714
 
-**Premium Windows Desktop Scientific Calculator**
-*by Mentis AI — Academy Subscription Edition*
+**Windows Desktop Scientific Calculator**
+*by Mentis AI*
 
 ---
 
 ## Product Overview
 
-MX-714 is a faithful Windows desktop recreation of the **Casio fx-991EX** scientific calculator, built for educational academies. It preserves the original calculator's physical keypad layout, LCD appearance, button interaction model, and full mathematical function set — while adding a commercial subscription licensing layer for institutional deployment.
+MX-714 is a Windows desktop recreation of the **Casio fx-991EX** scientific calculator, built for educational academies. It preserves the original calculator's physical keypad layout, LCD appearance, button interaction model, and full mathematical function set — while adding a commercial subscription licensing layer for institutional deployment.
 
 Academies subscribe on a per-campus, monthly basis. Licensing is managed by **Cerberus**, Mentis AI's internal licence management system using Ed25519 digital signatures and device-bound activation.
 
