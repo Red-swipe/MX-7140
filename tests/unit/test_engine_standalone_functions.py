@@ -2,18 +2,10 @@
 
 import unittest
 
+from mx714.calculator_core import safe_evaluate_expression
 from mx714.engine.evaluator import evaluate
 from mx714.engine.parser import FunctionNode, parse
 from mx714.engine.tokenizer import TokenKind, tokenize
-try:
-    from mvp_server import safe_evaluate_expression
-except ImportError:  # mvp_server is intentionally not part of this package
-    safe_evaluate_expression = None
-
-requires_backend = unittest.skipIf(
-    safe_evaluate_expression is None,
-    "requires mvp_server.safe_evaluate_expression",
-)
 
 
 def standalone(expression, angle_unit="Degree"):
@@ -45,7 +37,6 @@ class TestStandaloneFunctions(unittest.TestCase):
             with self.subTest(expression=expression):
                 self.assertAlmostEqual(standalone(expression), expected, places=12)
 
-    @requires_backend
     def test_trig_modes_match_backend(self):
         cases = (
             ("Degree", "sin(30)"),
@@ -58,7 +49,6 @@ class TestStandaloneFunctions(unittest.TestCase):
                 self.assertAlmostEqual(
                     standalone(expression, angle_unit), float(backend), places=12)
 
-    @requires_backend
     def test_results_match_backend_for_required_functions(self):
         expressions = (
             "sin(30)", "sqrt(9)", "log(100)", "ln(2.718281828459045)",

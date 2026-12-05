@@ -2,10 +2,7 @@
 
 import unittest
 
-import pytest
-safe_evaluate_expression = pytest.importorskip(
-    'mvp_server', reason='requires mvp_server.safe_evaluate_expression'
-).safe_evaluate_expression
+from mx714.calculator_core import safe_evaluate_expression
 
 
 def trig(expression, angle_unit="Degree"):

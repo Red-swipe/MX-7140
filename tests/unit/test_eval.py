@@ -1,15 +1,10 @@
 import json
 import sys
 sys.path.insert(0, '.')
-import pytest
+from mx714.calculator_core import CalculatorController, safe_evaluate_expression
 
-_mvp_server = pytest.importorskip(
-    'mvp_server',
-    reason='requires mvp_server.safe_evaluate_expression, CONTROLLER, CONTROLLER_LOCK',
-)
-CONTROLLER = _mvp_server.CONTROLLER
-CONTROLLER_LOCK = _mvp_server.CONTROLLER_LOCK
-safe_evaluate_expression = _mvp_server.safe_evaluate_expression
+CONTROLLER = CalculatorController()
+CONTROLLER_LOCK = CONTROLLER.lock
 
 # Test 1+1
 try:
