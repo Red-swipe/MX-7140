@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mx714"
+version = "0.1.0"
+description = "Mentis MX-714 calculator interface (pywebview frontend)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pywebview>=5.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mx714 = ["ui/*.html", "ui/*.css", "ui/*.js", "ui/fonts/*"]
