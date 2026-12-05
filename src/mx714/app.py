@@ -14,6 +14,7 @@ from .api import Api
 from .runtime_check import is_webview2_installed, show_webview2_required
 
 UI_INDEX = Path(__file__).parent / "ui" / "index.html"
+ICON = Path(__file__).resolve().parents[2] / "raw_assets" / "Logo_app.ico"
 
 # Calculator shell is 322px wide + 24px body padding on each side. The window
 # frame (title bar and borders) sits outside the page, so the extra room below
@@ -44,7 +45,12 @@ def main():
     )
 
     try:
-        webview.start(gui="edgechromium")
+        # The frozen build carries the icon on the exe itself; the source tree
+        # finds the original asset next to it.
+        webview.start(
+            gui="edgechromium",
+            icon=str(ICON) if ICON.is_file() else None,
+        )
     except webview.WebViewException:
         # Never surface a raw traceback for a failed engine start.
         _abort_missing_runtime()
