@@ -10,6 +10,7 @@ __pycache__/
 build/
 dist/
 *.egg-info/
+*.egg-info
 .eggs/
 *.egg
 
@@ -36,3 +37,19 @@ Thumbs.db
 # Local agent tooling (reproducible from .agents/SKILLS-MANIFEST.md)
 .agents/skills/
 .opencode/
+
+# Local agent and planning notes (kept on disk, never published)
+AGENTS.md
+MEMORY.md
+.planning/
+
+# Local scratch, bundle and database artefacts
+.codex_test_tmp/
+*.bundle
+*.sqlite3
+*.db
+
+# Private key material; public keys under keys/development stay committable
+*private*.pem
+Cerberus-Issuer-Private/
+!keys/development/*public*.pem
